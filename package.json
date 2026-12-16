@@ -1,0 +1,43 @@
+{
+  "name": "gitvisualizer",
+  "productName": "GitVisualizer",
+  "version": "0.1.0",
+  "description": "中文 Git 桌面客户端",
+  "author": "hwtanion-tech",
+  "private": true,
+  "main": "out/main.js",
+  "scripts": {
+    "build": "tsc -p desktop && tsc --noEmit && vite build --base=./",
+    "start": "npm run build && electron .",
+    "test": "tsc -p desktop && node --test tests/*.cjs",
+    "pack": "npm run build && electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "tech.hwtanion.gitvisualizer",
+    "directories": {
+      "output": "release/current"
+    },
+    "files": [
+      "out/**",
+      "dist/**"
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    },
+    "electronDist": "node_modules/electron/dist"
+  },
+  "devDependencies": {
+    "electron": "44.10.2",
+    "electron-builder": "^26.0.12",
+    "vite": "^7",
+    "typescript": "^5.9",
+    "react": "^19",
+    "react-dom": "^19",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24",
+    "playwright-core": "^1.57",
+    "lucide-react": "^0.562.0",
+    "prettier": "^3"
+  }
+}

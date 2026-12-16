@@ -1,0 +1,414 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    14px "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+  color: #223732;
+  --line: 1px solid #e3eae7;
+}
+.app {
+  --p: color-mix(in srgb, var(--a) 10%, white);
+  display: grid;
+  grid-template: 62px minmax(0, 1fr) 38px/80px minmax(0, 1fr);
+  height: 100vh;
+}
+nav {
+  grid-row: 1/4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--a);
+  color: white;
+  padding: 20px 0;
+}
+nav > svg {
+  margin-bottom: 16px;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 9px 12px;
+  border-radius: 7px;
+}
+button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+button:hover,
+.sel {
+  background: var(--p);
+  color: var(--a);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+textarea:focus,
+input:focus {
+  outline: 2px solid var(--a);
+}
+nav button {
+  flex-direction: column;
+  font-size: 12px;
+  width: 62px;
+  padding: 11px 0;
+}
+nav button:last-child {
+  margin-top: auto;
+}
+nav .active,
+nav button:hover {
+  background: #fff3;
+  color: white;
+}
+svg {
+  flex: none;
+}
+button:not(.node) svg,
+footer svg {
+  width: 18px;
+  height: 18px;
+}
+nav button svg {
+  width: 23px !important;
+  height: 23px !important;
+}
+header,
+footer,
+.line,
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header,
+.bar {
+  border-bottom: var(--line);
+  padding: 0 16px;
+}
+header {
+  background: #fafcfb;
+  gap: 3px;
+}
+header button {
+  max-width: 24%;
+  white-space: nowrap;
+}
+header button:first-child {
+  font-size: 16px;
+  font-weight: 600;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.cut {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.bar {
+  height: 54px;
+  flex: none;
+}
+.bar small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+footer {
+  border-top: var(--line);
+  padding: 0 20px;
+  font:
+    13px Consolas,
+    monospace;
+  color: #60746e;
+}
+main,
+section,
+.files,
+.diff {
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+}
+section {
+  display: flex;
+  flex-direction: column;
+}
+h2 {
+  font-size: 18px;
+  margin: 0;
+}
+h3 {
+  font-size: 13px;
+  margin: 19px 9px 9px;
+}
+.work {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(
+      270px,
+      var(--width),
+      calc(100% - 320px)
+    ) 9px minmax(0, 1fr);
+}
+.grip {
+  background: #f6f9f8;
+  cursor: col-resize;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.grip:after {
+  content: "";
+  width: 3px;
+  height: 42px;
+  background: #abc2ba;
+  border-radius: 4px;
+}
+.grip:hover,
+.grip:focus {
+  background: var(--p);
+}
+.files {
+  flex: 1;
+  padding: 0 10px;
+  min-height: 85px;
+}
+.item {
+  gap: 0;
+  border-radius: 6px;
+}
+.item button {
+  justify-content: start;
+}
+.item b {
+  font: 600 13px Consolas;
+  color: #97600d;
+}
+.item .sA {
+  color: green;
+}
+.item .sD,
+.item .s冲突 {
+  color: #ae3030;
+}
+.item small {
+  max-width: 40%;
+}
+.item button:hover {
+  background: #78978b18;
+}
+.form {
+  padding: 16px;
+  border-top: var(--line);
+}
+textarea,
+input:not([type]) {
+  border: 1px solid #cddcd6;
+  width: 100%;
+  max-width: 350px;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  min-height: 44px;
+  height: 72px;
+  max-height: 18vh;
+  margin: 10px 0;
+  max-width: none;
+}
+.primary,
+.primary:hover {
+  background: var(--a);
+  color: white;
+}
+.primary:hover {
+  filter: brightness(0.94);
+}
+.form button {
+  width: 100%;
+  margin-top: 12px;
+}
+small,
+.muted {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #62756e;
+}
+.diff {
+  flex: 1;
+  font:
+    var(--font)/1.85 Consolas,
+    monospace;
+  white-space: pre;
+  tab-size: 4;
+}
+.diff div {
+  width: max-content;
+  min-width: 100%;
+  padding-right: 18px;
+}
+.diff i {
+  display: inline-block;
+  width: 42px;
+  text-align: right;
+  user-select: none;
+  font: 12px Consolas;
+  color: #657a73;
+}
+.meta {
+  background: #f3f7f6;
+  color: #5b716a;
+}
+.add {
+  background: #e0f7ea;
+}
+.del {
+  background: #ffe8e8;
+}
+article {
+  padding: 26px;
+}
+article > h2,
+dialog > .line {
+  margin-bottom: 24px;
+}
+p,
+pre {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+  background: #f4f7f6;
+  padding: 12px;
+  border-radius: 6px;
+}
+.welcome {
+  max-width: 700px;
+  margin: 8vh auto;
+}
+.recent,
+.node {
+  display: flex;
+  justify-content: start;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.recent {
+  padding: 13px 10px;
+}
+.recent small,
+.node small {
+  margin-top: 4px;
+}
+.node {
+  height: 60px;
+  padding: 0 8px;
+  box-shadow: inset 0 -1px #e9efec;
+  border-radius: 0;
+}
+.node b {
+  color: var(--a);
+  margin-right: 6px;
+}
+.prefs {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  min-height: 100%;
+}
+aside {
+  background: #f9fbfa;
+  border-right: var(--line);
+  padding: 25px 12px;
+}
+aside h2 {
+  margin: 0 10px 22px;
+}
+aside button {
+  width: 100%;
+  margin-bottom: 6px;
+}
+dialog {
+  width: min(760px, 90vw);
+  padding: 24px;
+  border: 0;
+  color: inherit;
+  box-shadow: 0 20px 60px #162f2529;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #152e2740;
+}
+dialog .diff {
+  max-height: 42vh;
+  margin: 18px 0;
+}
+dialog small {
+  margin: 5px 0;
+}
+.notice {
+  position: fixed;
+  right: 22px;
+  bottom: 48px;
+  max-width: 65vw;
+  background: #223732 !important;
+  color: white !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 60vh;
+  overflow: auto;
+  text-align: left;
+}
+@media (max-width: 850px) {
+  .wide {
+    display: none;
+  }
+  .work {
+    grid-template-columns: 100%;
+    grid-template-rows: clamp(
+        275px,
+        var(--stack),
+        max(275px, 100% - 160px)
+      ) 10px minmax(150px, 1fr);
+  }
+  .grip {
+    cursor: row-resize;
+  }
+  .grip:after {
+    height: 3px;
+    width: 40px;
+  }
+  .form {
+    padding: 9px 16px;
+  }
+  textarea {
+    height: 44px;
+    margin: 5px 0;
+  }
+  .bar {
+    height: 40px;
+  }
+  header button {
+    padding: 7px;
+  }
+  .app {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+}
